@@ -1,0 +1,19 @@
+{
+  "id": "chinkara",
+  "name": "Chinkara Co-operative Bank",
+  "kind": "coop",
+  "line": "Your town's co-operative since 1961",
+  "color": "#7A3E1D",
+  "products": ["savings", "fixed_deposit"],
+  "lists": [
+    {
+      "when": {},
+      "papers": {
+        "claim_form": "",
+        "id_proof": "",
+        "death_certificate": "Certified copy",
+        "indemnity": "We take one from every claimant, nominee or not"
+      }
+    }
+  ]
+}

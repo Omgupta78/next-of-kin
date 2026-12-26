@@ -1,0 +1,31 @@
+{
+  "id": "nilgai",
+  "name": "Nilgai Bank",
+  "kind": "bank",
+  "line": "Savings, deposits and lockers",
+  "color": "#1F4E79",
+  "products": ["savings", "fixed_deposit"],
+  "lists": [
+    {
+      "when": { "nominee": true },
+      "papers": { "claim_form": "", "id_proof": "", "death_certificate": "Certified copy" }
+    },
+    {
+      "when": { "joint": true },
+      "papers": { "claim_form": "", "id_proof": "", "death_certificate": "Certified copy" }
+    },
+    {
+      "when": {},
+      "papers": {
+        "claim_form": "",
+        "id_proof": "Self-attested copies",
+        "death_certificate": "Certified copy",
+        "indemnity": "On stamp paper",
+        "noc": "Signed by every other heir",
+        "legal_heir_certificate": "From the tehsil office",
+        "surety": "Branch practice above ₹5 lakh",
+        "succession_certificate": "Head office asks for it when there is no nominee"
+      }
+    }
+  ]
+}

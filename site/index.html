@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next of Kin: which papers can they really ask for?</title>
+  <meta name="description" content="After a death in India, every bank, fund and insurer asks the family for different papers. Next of Kin checks each demand against the regulator's rule and writes the objection.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231b2a4a'/%3E%3Cpath d='M4 8.5l2.7 2.7L12.2 5' fill='none' stroke='%239fe0c0' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts/font.css">
+  <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#papers" data-t>Skip to the papers</a>
+  <header class="top">
+    <p class="mark">Next of Kin</p>
+    <nav aria-label="On this page">
+      <a href="#papers" data-t>The papers</a>
+      <a href="#offices" data-t>What to tell each office</a>
+      <a href="#banks" data-t>Real banks</a>
+      <a href="#assistant" data-t>Assistant</a>
+      <a href="#desks" data-t>For institutions</a>
+    </nav>
+    <div id="language"></div>
+  </header>
+
+  <div class="layout">
+    <main>
+      <section class="hero">
+        <div aria-live="polite">
+        <h1 id="headline">After a death, every office asks for different papers. Find out which ones you can refuse.</h1>
+        <p id="subline"></p>
+        <div class="actions" id="hero-actions"></div>
+        <p id="finding" class="finding"><a href="#banks" data-t>We found one real bank whose website gives families two different answers.</a></p>
+        </div>
+        <div id="piles" class="piles" aria-hidden="true"></div>
+        <p id="notice" class="notice" role="status" hidden></p>
+        <p class="family"><span id="family-text"></span> <span id="family-actions"></span></p>
+      </section>
+
+      <section aria-labelledby="papers-heading" id="papers">
+        <h2 id="papers-heading" data-t>The papers</h2>
+        <p id="papers-intro" data-t>Each column is one institution. The hardest trips come first. Press a word to read the rule behind it.</p>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="papers-heading"><table id="grid"></table></div>
+        <dl class="key" id="key"></dl>
+      </section>
+
+      <section aria-labelledby="offices-heading" id="offices">
+        <h2 id="offices-heading" data-t>What to tell each office</h2>
+        <div id="office-list"></div>
+      </section>
+
+      <section aria-labelledby="banks-heading" id="banks">
+        <h2 id="banks-heading" data-t>One real bank, two answers</h2>
+        <p data-t>State Bank of India has two public pages about claims without a nominee. Between ₹5,00,000 and ₹15,00,000, the old one asks for a guarantor and the new one does not.</p>
+        <ul id="two-answers" class="answers"></ul>
+        <h3 data-t>What banks publish as their own limit</h3>
+        <p data-t>Up to this amount, the bank says it needs no court paper and no third-party surety when there is no nominee, no will and no dispute.</p>
+        <ul id="bank-rows" class="banks"></ul>
+        <p id="banks-read" class="quote"></p>
+      </section>
+    </main>
+
+    <aside>
+      __ASSISTANT__
+    </aside>
+  </div>
+
+  <div class="after">
+    <section aria-labelledby="scope-heading" id="scope">
+      <h2 id="scope-heading" data-t>What this checks</h2>
+      <p><span data-t>The verdicts come from fixed code that follows the published rules, not from the AI. This is information, not legal advice.</span> <span data-t>We last read the rules on:</span> <span id="read-on"></span>.</p>
+      <ul id="sources"></ul>
+      <p data-t>It does not check provident fund, pension, Post Office or property claims, shares held on paper, or any claim the family disputes. For life insurance it checks only the deadline.</p>
+      <p data-t>Your case stays in this browser. The page sends nothing until you press a button that says where it goes. Names you type in the forms never go to an AI, so keep them out of the chat.</p>
+    </section>
+    <section aria-labelledby="desks-heading" id="desks">
+      <h2 id="desks-heading" data-t>For institutions</h2>
+      <p data-t>The four institutions here are fictional. Each one is a separate website with its own agent, made from one small file that lists the papers it asks for. Any bank, fund or insurer can make its own.</p>
+      <ul>
+        <li><a href="__REPO__" data-t>The claim-desk kit</a><span data-t>: turns a list of papers into a site other agents can talk to.</span></li>
+        <li data-t>Its checker reads the same list and names every paper the rule does not support, before a family sees it.</li>
+        <li><a href="rules.json" data-t>The rules as data</a><span data-t>: a paragraph for every verdict, free to reuse.</span></li>
+        <li data-t>Any other agent can call this site's rule check. It needs no key from us.</li>
+      </ul>
+      <p id="desk-links"></p>
+    </section>
+  </div>
+</body>
+</html>

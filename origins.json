@@ -1,0 +1,18 @@
+{
+  "local": {
+    "site": "http://127.0.0.1:8080",
+    "nilgai": "http://localhost:8081",
+    "chinkara": "http://localhost:8082",
+    "hornbill": "http://localhost:8083",
+    "palash": "http://localhost:8084",
+    "repo": "https://github.com/Omgupta78/next-of-kin"
+  },
+  "live": {
+    "site": "https://next-of-kin-india.netlify.app",
+    "nilgai": "https://nilgai-claim-desk.netlify.app",
+    "chinkara": "https://chinkara-claim-desk.netlify.app",
+    "hornbill": "https://hornbill-claim-desk.netlify.app",
+    "palash": "https://palash-claim-desk.netlify.app",
+    "repo": "https://github.com/Omgupta78/next-of-kin"
+  }
+}

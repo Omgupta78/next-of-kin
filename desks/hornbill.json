@@ -1,0 +1,20 @@
+{
+  "id": "hornbill",
+  "name": "Hornbill Life Insurance",
+  "kind": "insurer",
+  "line": "Term and endowment policies",
+  "color": "#5B4A00",
+  "products": ["life_policy"],
+  "lists": [
+    {
+      "when": {},
+      "papers": {
+        "claim_form": "Form for a death claim",
+        "id_proof": "",
+        "bank_proof": "Cancelled cheque",
+        "original_policy": "",
+        "death_certificate": "Certified copy"
+      }
+    }
+  ]
+}

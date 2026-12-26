@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__NAME__ claim desk</title>
+  <meta name="description" content="What __NAME__ asks a family for after a death. A fictional institution, made for a demo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23__COLOR_HEX__'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts/font.css">
+  <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="desk.css">
+  <script type="module" src="page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body style="--desk: __COLOR__">
+  <p class="fiction">__NAME__ is not a real institution. It was made to show how a claim desk with its own agent works.</p>
+  <header class="band">
+    <p class="name">__NAME__</p>
+    <p>__LINE__</p>
+  </header>
+  <main>
+    <section aria-labelledby="ask-heading">
+      <h1 id="ask-heading">What we ask for after a death</h1>
+      <p>Tell us about the account and the claimant. Our list changes with your answers.</p>
+      <form id="facts"></form>
+      <h2 id="list-heading">Papers for this claim</h2>
+      <ul id="papers" aria-live="polite"></ul>
+      <p>Is a paper on our list that the regulator does not require? <a href="__FAMILY_URL__">Next of Kin</a> checks it and hands us your objection.</p>
+    </section>
+    __ASSISTANT__
+  </main>
+  <footer><p>Built with the open claim-desk kit from one JSON file. No claim made here is real, and nothing you enter is sent to a server.</p></footer>
+</body>
+</html>

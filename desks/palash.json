@@ -1,0 +1,39 @@
+{
+  "id": "palash",
+  "name": "Palash Mutual Fund",
+  "kind": "fund",
+  "line": "Equity, debt and liquid funds",
+  "color": "#8A2F5C",
+  "products": ["fund_statement", "demat"],
+  "lists": [
+    {
+      "when": { "joint": true },
+      "papers": { "death_certificate": "Certified copy" }
+    },
+    {
+      "when": { "nominee": true },
+      "papers": { "transmission_form": "", "cml": "", "statement_of_account": "", "death_certificate": "Certified copy" }
+    },
+    {
+      "when": { "product": "demat" },
+      "upTo": 30000,
+      "papers": { "transmission_form": "With the undertaking on plain paper", "cml": "", "statement_of_account": "", "relationship_proof": "", "death_certificate": "Certified copy" }
+    },
+    {
+      "when": {},
+      "upTo": 10000,
+      "papers": { "transmission_form": "With the undertaking on plain paper", "cml": "", "statement_of_account": "", "relationship_proof": "", "death_certificate": "Certified copy" }
+    },
+    {
+      "when": {},
+      "papers": {
+        "transmission_form": "",
+        "cml": "Not older than one month",
+        "statement_of_account": "",
+        "death_certificate": "Certified copy",
+        "indemnity": "Notarised",
+        "affidavit_noc": "Notarised, signed by every other heir"
+      }
+    }
+  ]
+}
