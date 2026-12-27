@@ -3,7 +3,7 @@
 //   node build.mjs live     for the addresses under "live" in origins.json
 import { cpSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import * as rules from "./site/rules.js";
 import { BANKS, PUBLISHED_READ_ON } from "./site/published.js";
 import { letterKey, replyKey } from "./site/protocol.js";
@@ -30,6 +30,14 @@ const manifest = ({ brand, name, front, description, queries, peers = [], tools,
   deployment: { mode: "static", self_contained_runtime: true, browser_mock: false, direct_byok: true, direct_mcp_requires_cors: true, public_mcp_facade: false },
   actions: { version: 1, module: "./site-actions.js", bridge: "./bridge/action-bridge.html", agentTools: tools },
 });
+
+/** A module and every file it imports, however deep. */
+function modulesFrom(path, found = new Set()) {
+  if (found.has(path)) return found;
+  found.add(path);
+  for (const [, next] of read(path).matchAll(/^(?:import|export)\s[^;]*?from "(\.[^"]+)"/gm)) modulesFrom(join(dirname(path), next), found);
+  return found;
+}
 
 /** Copy a site's folder, fill in its __TOKENS__, and build its network file. */
 function buildSite({ out, from, extra, files, tokens, settings, hocon }) {
@@ -60,6 +68,14 @@ function buildSite({ out, from, extra, files, tokens, settings, hocon }) {
   const built = join(out, `${settings.networks[0].name}.hocon`);
   if (hocon !== `${settings.networks[0].name}.hocon`) renameSync(join(out, hocon), built);
   execFileSync(process.execPath, ["vendor/agentify/scripts/build_network.mjs", built, "--manifest", join(out, "agent-manifest.json")], { stdio: "inherit" });
+  // Another site waits 10 seconds for the bridge page. Its files import each other in a
+  // long chain, which is too slow on a poor connection, so the page asks for all at once.
+  const bridge = join(out, "bridge");
+  const modules = modulesFrom(join(bridge, "bridge-actions.js"), modulesFrom(join(out, "runtime", "action-bridge.js")));
+  const page = join(bridge, "action-bridge.html");
+  const early = [...modules].map((path) => `<link rel="modulepreload" href="${relative(bridge, path).replaceAll("\\", "/")}">`);
+  early.push('<link rel="preload" as="fetch" crossorigin href="agent-manifest.json">');
+  writeFileSync(page, read(page).replace("<script", () => `${early.join("\n    ")}\n    <script`));
 }
 
 // Desks.

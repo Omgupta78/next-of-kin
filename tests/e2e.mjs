@@ -1,8 +1,8 @@
 // The whole journey in a real Chrome, with a scripted model in place of an AI provider.
 //   node build.mjs && node serve.mjs     in one terminal
-//   node tests/e2e.mjs page|assistant|phone|hindi [screenshot folder]
+//   node tests/e2e.mjs page|assistant|phone|hindi|slow [screenshot folder]
 // Set SITE to test a published address instead.
-// The four parts do not depend on each other, so they can run at the same time.
+// The five parts do not depend on each other, so they can run at the same time.
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
@@ -212,8 +212,30 @@ async function hindi() {
   console.log("ok  Hindi throughout, a real bank's own page, a pasted message");
 }
 
+// ---- a slow connection -----------------------------------------------------------------
+
+async function slow() {
+  await page.goto(SITE);
+  // Every file from a desk takes 1.5 seconds, and Nilgai's first page never answers.
+  const desks = await page.evaluate(async () => (await import("./config.js")).DESKS);
+  const opened = {};
+  await context.route((url) => url.origin !== new URL(SITE).origin, async (route) => {
+    const url = new URL(route.request().url());
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    if (url.pathname !== "/bridge/action-bridge.html") return route.fallback();
+    const name = desks.find((desk) => desk.origin === url.origin).id;
+    opened[name] = (opened[name] || 0) + 1;
+    return name === "nilgai" && opened[name] === 1 ? route.fulfill({ contentType: "text/html", body: "" }) : route.fallback();
+  });
+  await press(page, "Ask all four offices");
+  await press(page, "Ask them");
+  await page.locator("#headline").filter({ hasText: /Four offices asked for 23 papers/ }).waitFor({ timeout: 30000 });
+  assert.deepEqual(opened, { nilgai: 2, chinkara: 1, hornbill: 1, palash: 1 }, "only the silent desk is tried again");
+  console.log("ok  every desk answers on a slow connection, and a silent one is tried once more");
+}
+
 try {
-  await { page: keyless, assistant, phone, hindi }[part]();
+  await { page: keyless, assistant, phone, hindi, slow }[part]();
 } catch (error) {
   problems.push(error.stack);
   problems.push(`chat: ${await page.locator("#ns-msgs").innerText().catch(() => "")}`);

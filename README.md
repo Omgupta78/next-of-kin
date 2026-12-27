@@ -103,6 +103,7 @@ node tests/e2e.mjs page               ask, check and object without AI
 node tests/e2e.mjs assistant          the same through five agents, with a scripted model
 node tests/e2e.mjs phone              a family's own case at 390 px
 node tests/e2e.mjs hindi              Hindi, a real bank and a pasted message
+node tests/e2e.mjs slow               every desk answers on a slow connection
 ```
 
 The browser tests need `node serve.mjs` running and Chrome. To test the live site instead, set `SITE=https://next-of-kin-india.netlify.app/`.

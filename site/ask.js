@@ -6,7 +6,11 @@ import { letterKey, replyKey } from "./protocol.js";
 async function run(desk, name, args, slyData, ownWindow) {
   const client = new ActionBridgeClient(`${desk.origin}/bridge/action-bridge.html`, desk.name);
   try {
-    await client.connect(ownWindow);
+    // Nothing is sent before it connects, so a second try is safe. A closed window is a no.
+    await client.connect(ownWindow).catch((error) => {
+      if (ownWindow) throw error;
+      return client.connect();
+    });
     return await client.request("execute", { name, args, requestId: crypto.randomUUID(), slyData });
   } finally {
     client.dispose();
