@@ -1,5 +1,7 @@
 # Next of Kin
 
+**Live: https://next-of-kin-india.netlify.app/** (no AI key needed to ask the four offices)
+
 After a death in India, every bank, fund and insurer asks the family for different papers. Some ask for papers the regulator does not require: a court certificate, a guarantor, a bond.
 
 Next of Kin asks each institution's own agent what it wants, checks every demand against the regulator's published rule, and writes the objection. The AI talks. Fixed code decides.
@@ -103,7 +105,7 @@ node tests/e2e.mjs phone              a family's own case at 390 px
 node tests/e2e.mjs hindi              Hindi, a real bank and a pasted message
 ```
 
-The browser tests need `node serve.mjs` running and Chrome.
+The browser tests need `node serve.mjs` running and Chrome. To test the live site instead, set `SITE=https://next-of-kin-india.netlify.app/`.
 
 ## Publish
 

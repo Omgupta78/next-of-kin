@@ -1,16 +1,17 @@
 // The whole journey in a real Chrome, with a scripted model in place of an AI provider.
 //   node build.mjs && node serve.mjs     in one terminal
 //   node tests/e2e.mjs page|assistant|phone|hindi [screenshot folder]
+// Set SITE to test a published address instead.
 // The four parts do not depend on each other, so they can run at the same time.
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 
-const SITE = "http://127.0.0.1:8080/";
+const SITE = process.env.SITE || "http://127.0.0.1:8080/";
 const [part, shots] = process.argv.slice(2);
 const browser = await chromium.launch({ channel: "chrome" });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-context.setDefaultTimeout(8000);
+context.setDefaultTimeout(process.env.SITE ? 30000 : 8000);
 const modelRequests = [];
 const problems = [];
 
@@ -246,7 +247,7 @@ async function hindi() {
   await press(page, "हिन्दी");
   await shot("11-hindi");
   await press(page, "चारों दफ़्तरों से पूछें");
-  assert.deepEqual((await english()).filter((text) => !/127\.0\.0\.1|localhost|^Papers\? /.test(text)), [], "English left in the Hindi page");
+  assert.deepEqual((await english()).filter((text) => !/127\.0\.0\.1|localhost|netlify\.app|^Papers\? /.test(text)), [], "English left in the Hindi page");
   await press(page, "पूछें");
   await headline(/4 दफ़्तरों ने 23 काग़ज़ माँगे/);
   assert.deepEqual(await english(), [], "English left after the desks answered");
