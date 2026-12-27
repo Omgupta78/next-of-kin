@@ -3,7 +3,7 @@ import { useOwnWindowPrompt } from "./ask.js";
 import { withEveryGeminiModel } from "./gemini-models.js";
 
 window.fetch = withEveryGeminiModel(window.fetch.bind(window), (full, next) => {
-  document.querySelector("#assistant-status").textContent = `${full} is at its limit, so ${next} answers now.`;
+  document.querySelector("#assistant-status").textContent = `${full} did not answer, so ${next} is asked now.`;
 });
 
 await startAssistant({

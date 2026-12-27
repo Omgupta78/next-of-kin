@@ -15,7 +15,7 @@ function gemini(limit, status = 429) {
     const model = body.model.replace("models/", "");
     sent.push({ model, key: init.headers.Authorization, signature: body.messages[1].tool_calls[0].extra_content.google.thought_signature });
     used[model] = (used[model] || 0) + 1;
-    return { status: used[model] > limit ? status : 200 };
+    return new Response("", { status: used[model] > limit ? status : 200 });
   } };
 }
 
@@ -24,7 +24,7 @@ test("the next Gemini model answers when one is full, with the same key", async 
   const switches = [];
   const fetch = withEveryGeminiModel(google.fetch, (from, to) => switches.push([from, to]));
   for (let n = 0; n < 14; n += 1) assert.equal((await ask(fetch)).status, 200);
-  assert.deepEqual(switches, [["gemini-3.8-flash", MODELS[1]], [MODELS[1], MODELS[2]]]);
+  assert.deepEqual(switches, [[MODELS[0], MODELS[1]], [MODELS[1], MODELS[2]]]);
   assert.deepEqual([...new Set(google.sent.map((entry) => entry.key))], ["Bearer k"]);
   assert.equal(google.sent[0].signature, "from-3.8", "nothing changes before a switch");
   assert.equal(google.sent.at(-1).signature, "skip_thought_signature_validator");
@@ -54,4 +54,44 @@ test("a wrong key, and every other address, is left alone", async () => {
   const init = { body: "{}" };
   await fetch("https://api.otari.ai/api/v1/chat/completions", init);
   assert.deepEqual(seen, [["https://api.otari.ai/api/v1/chat/completions", init]]);
+});
+
+test("a pasted key starts with the fast model, and a model the visitor chose comes first", async () => {
+  const google = gemini(9);
+  await ask(withEveryGeminiModel(google.fetch));
+  await ask(withEveryGeminiModel(google.fetch), "gemini-3.8-flash");
+  assert.deepEqual(google.sent.map((entry) => entry.model), [MODELS[0], "gemini-3.8-flash"]);
+});
+
+test("a silent model is given up, before or during its reply", async () => {
+  for (const silent of ["headers", "body"]) {
+    const asked = [];
+    const fetch = withEveryGeminiModel((url, init) => new Promise((resolve, reject) => {
+      asked.push(JSON.parse(init.body).model);
+      if (asked.length > 1) return resolve(new Response("hello"));
+      init.signal.addEventListener("abort", () => reject(init.signal.reason));
+      if (silent === "body") resolve(new Response(new ReadableStream({ start(stream) { init.signal.addEventListener("abort", () => stream.error(init.signal.reason)); } })));
+    }), () => {}, 30);
+    assert.equal(await (await ask(fetch)).text(), "hello");
+    assert.deepEqual(asked, MODELS.slice(0, 2));
+  }
+});
+
+test("the visitor's stop is a stop, not a reason to switch", async () => {
+  const stop = new AbortController();
+  let asked = 0;
+  const fetch = withEveryGeminiModel((url, init) => new Promise((resolve, reject) => { asked += 1; init.signal.addEventListener("abort", () => reject(init.signal.reason)); }));
+  const reply = fetch(URL, { signal: stop.signal, body: JSON.stringify({ model: "gemini-3.8-flash", messages: [] }) });
+  stop.abort();
+  await assert.rejects(reply, { name: "AbortError" });
+  assert.equal(asked, 1);
+});
+
+test("a first 400 is shown, and a 400 after a switch moves on", async () => {
+  const google = gemini(0, 400);
+  assert.equal((await ask(withEveryGeminiModel(google.fetch))).status, 400);
+  assert.equal(google.sent.length, 1);
+  const statuses = [429, 400, 200];
+  const fetch = withEveryGeminiModel(async () => new Response("", { status: statuses.shift() }));
+  assert.equal((await ask(fetch)).status, 200);
 });
