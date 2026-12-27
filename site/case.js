@@ -279,8 +279,9 @@ export class Case extends EventTarget {
       rule: { title: check.rule.title, source: SOURCES[check.rule.source].short, paragraph: check.rule.para, checked: check.rule.status },
       asked: holding.demand ? check.items.map((item) => ({
         paper: item.paper, label: label(item.paper), verdict: item.verdict, why: item.why,
-      })) : "Not asked yet",
-      bring: papersToBring(check).sort((a, b) => effort(a) - effort(b)).map(label),
+      })) : `Not known. This institution has not been asked yet.${holding.desk ? " Call desk_messenger to ask it." : ""}`,
+      // Before an answer this is only the rule's list. A model once reported it as the desk's own.
+      [holding.demand ? "bring" : "listInTheRule"]: papersToBring(check).sort((a, b) => effort(a) - effort(b)).map(label),
       objection: holding.objection ? { outcome: holding.objection.outcome, dropped: holding.objection.dropped.map(label) } : null,
       deadline: clock ? { givenOn: holding.givenOn, due: clock.due, daysLate: clock.daysLate, interest: clock.interest, lateRule: clock.lateRule } : null,
       ifTheyRefuse: escalation(holding.kind).steps,

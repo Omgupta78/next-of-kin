@@ -99,3 +99,13 @@ test("a family's own case: add, check, refuse bad input, keep across visits", ()
   store.setItem("next-of-kin-case-v1", JSON.stringify({ family: {}, holdings: [{}] }));
   assert.equal(open(store).state.sample, true, "a broken stored case falls back to the sample");
 });
+
+test("before a desk answers, the assistant cannot take the rule's list for the desk's", () => {
+  const kase = open();
+  for (const holding of kase.forAssistant().holdings) {
+    assert.match(holding.asked, /has not been asked yet\. Call desk_messenger/);
+    assert.equal("bring" in holding, false);
+  }
+  askAll(kase);
+  for (const holding of kase.forAssistant().holdings) assert.ok(Array.isArray(holding.asked) && holding.bring.length && !("listInTheRule" in holding));
+});
