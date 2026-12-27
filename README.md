@@ -4,7 +4,7 @@
 
 After a death in India, every bank, fund and insurer asks the family for different papers. Some ask for papers the regulator does not require: a court certificate, a guarantor, a bond.
 
-Next of Kin asks each institution's own agent what it wants, checks every demand against the regulator's published rule, and writes the objection. The AI talks. Fixed code decides.
+Next of Kin asks each institution's own agent what it wants, checks bank and fund papers against the regulator's published rule, and writes the objection. The AI talks. Fixed code decides.
 
 ![The ledger: rows are papers, columns are institutions, refusable demands are marked](media/03-checked.png)
 

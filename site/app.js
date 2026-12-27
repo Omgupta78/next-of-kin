@@ -66,7 +66,7 @@ function drawHero() {
   const desks = holdings.filter((holding) => holding.desk);
   let headline = t("After a death, every office asks for different papers. Find out which ones you can refuse.");
   let sub = sample
-    ? t("Here is an example family with money in four places. Ask all four offices what they want, and see each demand checked against the regulator's rule.")
+    ? t("Here is an example family with money in four places. Ask all four offices what they want, and see each bank and fund paper checked against the regulator's rule.")
     : t("Add each bank, fund or insurer. Then enter what they told you to bring, and see what the rule says.");
   if (totals.answered) {
     const can = totals.refuse && totals.swap ? "You can refuse {refuse} and swap {swap} for something easier."

@@ -31,7 +31,7 @@ export const HI = {
 
   // Headline
   "After a death, every office asks for different papers. Find out which ones you can refuse.": "किसी के गुज़रने के बाद हर दफ़्तर अलग काग़ज़ माँगता है। जानिए किन्हें देने से आप इनकार कर सकते हैं।",
-  "Here is an example family with money in four places. Ask all four offices what they want, and see each demand checked against the regulator's rule.": "यह एक उदाहरण परिवार है, जिसका पैसा चार जगह है। चारों दफ़्तरों से पूछिए कि क्या चाहिए, और हर माँग को नियम से मिलाकर देखिए।",
+  "Here is an example family with money in four places. Ask all four offices what they want, and see each bank and fund paper checked against the regulator's rule.": "यह एक उदाहरण परिवार है, जिसका पैसा चार जगह है। चारों दफ़्तरों से पूछिए कि क्या चाहिए, और बैंक और फ़ंड के हर काग़ज़ को नियम से मिलाकर देखिए।",
   "Add each bank, fund or insurer. Then enter what they told you to bring, and see what the rule says.": "हर बैंक, फ़ंड या बीमा कंपनी जोड़ें। फिर लिखें कि उन्होंने क्या लाने को कहा, और देखें कि नियम क्या कहता है।",
   "{n} office asked for {papers}.": "{n} दफ़्तर ने {papers} माँगे।",
   "{n} offices asked for {papers}.": "{n} दफ़्तरों ने {papers} माँगे।",
